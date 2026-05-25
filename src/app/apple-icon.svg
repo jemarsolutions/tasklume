@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" role="img" aria-label="Tasklume">
+  <defs>
+    <linearGradient id="logo-bg" x1="20" y1="12" x2="160" y2="168" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b07cff"/>
+      <stop offset="1" stop-color="#5ee9a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="40" fill="url(#logo-bg)"/>
+  <rect x="45" y="45" width="90" height="90" rx="14" stroke="#fff" stroke-width="11" fill="none"/>
+  <path
+    d="M67 91 81 105 113 71"
+    stroke="#fff"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

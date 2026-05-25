@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tasklume
 
-## Getting Started
+Your **learning station** for full-stack Next.js apps: task management with **Better Auth**, **Neon PostgreSQL** (no ORM for app data), and **shadcn/ui**.
 
-First, run the development server:
+Every implementation step is documented under **`docs/`** — one topic per file, with a clear title and link so you can reuse patterns in any future project.
+
+## Stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router) |
+| Auth | Better Auth (email/password) |
+| Database | Neon PostgreSQL |
+| App queries | `@neondatabase/serverless` + raw SQL |
+| Auth DB | `pg` Pool (required by Better Auth, not an ORM) |
+| UI | shadcn/ui + Tailwind v4 |
+
+## Quick start
+
+### 1. Neon database
+
+1. Create a project at [neon.tech](https://neon.tech).
+2. Copy the **connection string** (pooled or direct).
+
+### 2. Environment variables
+
+Copy `.env.example` to `.env.local` and fill in:
+
+```env
+DATABASE_URL="postgresql://..."
+BETTER_AUTH_SECRET="..."   # openssl rand -base64 32
+BETTER_AUTH_URL="http://localhost:3000"
+NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
+
+### 3. Run migrations
+
+```bash
+# Better Auth tables (user, session, etc.)
+npm run db:migrate:auth
+
+# Tasks table
+npm run db:migrate:tasks
+```
+
+Or paste `sql/001_tasks.sql` into the Neon SQL Editor.
+
+### 4. Dev server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000), register, then use the dashboard.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+docs/           ← All learning notes (start here for how-tos)
+sql/            ← Raw SQL migrations
+src/lib/        ← db, auth, tasks, session
+src/app/api/    ← Auth + task API routes
+src/components/ ← UI (auth, tasks, layout)
+```
 
-## Learn More
+## Learning docs
 
-To learn more about Next.js, take a look at the following resources:
+**Complete learning index (all guides with titles and links)**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+[Open docs index →](./docs/README.md)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Quick links to common guides:
 
-## Deploy on Vercel
+**How to scaffold a Next.js app with TypeScript, Tailwind, and App Router**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+[Open guide →](./docs/how-to-scaffold-a-nextjs-app-with-typescript-tailwind-and-app-router.md)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**How to configure Better Auth with a PostgreSQL pool on Neon (without an ORM)**
+
+[Open guide →](./docs/how-to-configure-better-auth-with-postgresql-pool-on-neon-without-an-orm.md)
+
+**How to connect to Neon PostgreSQL using `@neondatabase/serverless` without an ORM**
+
+[Open guide →](./docs/how-to-connect-to-neon-postgresql-using-neondatabase-serverless-without-an-orm.md)
+
+**How to build a neon purple–green gradient theme with glass panels in Tailwind v4**
+
+[Open guide →](./docs/how-to-build-a-neon-purple-green-gradient-theme-with-glass-panels-in-tailwind-v4.md)
+
+**How to build a task dashboard with filtering and status updates**
+
+[Open guide →](./docs/how-to-build-a-task-dashboard-with-filtering-and-status-updates.md)
+
+For every other guide, use the **[complete index in docs/README.md](./docs/README.md)**.
